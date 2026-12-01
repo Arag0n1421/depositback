@@ -1,0 +1,137 @@
+<!doctype html><html lang="en"><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Get your deposit back — without a solicitor</title>
+<style>
+:root{--bg:#0d1117;--card:#161c24;--line:#262f3b;--tx:#e9eff6;--mut:#93a3b4;--acc:#5fd38d;--warn:#f0c674}
+*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--tx);font:16px/1.6 -apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,sans-serif}
+.wrap{max-width:860px;margin:auto;padding:0 20px}
+header{padding:56px 0 24px;border-bottom:1px solid var(--line)}
+.kicker{color:var(--acc);font:600 13px ui-monospace,monospace;letter-spacing:.08em;text-transform:uppercase}
+h1{font-size:clamp(28px,5vw,44px);line-height:1.1;margin:10px 0 14px}
+.sub{color:var(--mut);max-width:620px}
+.badge{display:inline-block;border:1px solid var(--line);border-radius:99px;padding:4px 12px;font-size:13px;color:var(--mut);margin:14px 8px 0 0}
+.steps{display:grid;gap:10px;margin:26px 0;padding:0;list-style:none}
+.steps li{background:var(--card);border:1px solid var(--line);border-radius:10px;padding:12px 14px;font-size:14px}
+.steps b{color:var(--acc)}
+section{padding:26px 0;border-bottom:1px solid var(--line)}
+h2{font-size:20px;margin:0 0 14px}
+label{display:block;font-size:13px;color:var(--mut);margin:12px 0 5px}
+input,select,textarea{width:100%;background:#0f141b;border:1px solid var(--line);color:var(--tx);border-radius:8px;padding:11px 12px;font:inherit}
+.row{display:grid;gap:12px;grid-template-columns:1fr 1fr}
+@media(max-width:640px){.row{grid-template-columns:1fr}}
+button{cursor:pointer;font:inherit;border-radius:9px;border:1px solid var(--line);background:#1d2530;color:var(--tx);padding:11px 16px}
+.primary{background:var(--acc);color:#08210f;border:0;font-weight:700}
+.pay{display:flex;gap:10px;flex-wrap:wrap}
+#out{display:none}
+.paper{background:#fff;color:#111;border-radius:10px;padding:28px;white-space:pre-wrap;font:13.5px/1.65 "Times New Roman",serif;margin:12px 0}
+.box{background:var(--card);border:1px solid var(--line);border-radius:10px;padding:14px}
+.warn{border-color:#4a3b1c;color:#f3d9a4}
+.small{font-size:13px;color:var(--mut)}
+ol.tl{list-style:none;padding:0;display:grid;gap:8px}
+ol.tl li{display:flex;gap:12px;background:var(--card);border:1px solid var(--line);border-radius:9px;padding:10px 12px;font-size:14px}
+ol.tl b{color:var(--acc);min-width:78px;font:600 12px ui-monospace,monospace}
+footer{padding:30px 0 70px;color:var(--mut);font-size:13px}
+@media print{body{background:#fff;color:#000}header,section,footer,.noprint{display:none}.paper{display:block!important;padding:0}#out{display:block!important}.paper{font-size:12pt}}
+</style>
+<div class="wrap">
+<header>
+<span class="kicker">Ireland · deposit pack</span>
+<h1>Get your deposit back — without a solicitor</h1>
+<p class="sub">Landlord withholding your deposit? The pack writes the formal demand letter, builds the evidence file and walks you through the RTB dispute in the right order. One payment, no subscription.</p>
+<span class="badge">€35 en gång</span><span class="badge">Ingen prenumeration</span><span class="badge">Ingen advokat</span>
+<ol class="steps"><li>Formal demand letter with a 14-day deadline (template)</li><li>Evidence file and move-out chronology (checklist)</li><li>No payment: RTB dispute application, mediation is free (step-by-step guide)</li></ol>
+<p class="small">The RTB charges a dispute application fee and mediation is free. Adjudication costs more. Check current fees before applying.</p>
+</header>
+
+<section id="form">
+<h2>Your case</h2>
+<div class="row">
+<div><label>Your name</label><input id="tenant" placeholder="För- och efternamn"></div>
+<div><label>Landlord (name / company)</label><input id="landlord" placeholder="Namn / bolag"></div>
+</div>
+<label>Property address</label><input id="address" placeholder="Gata, nr, stad">
+<div class="row">
+<div><label>Deposit amount (EUR)</label><input id="amount" inputmode="decimal" placeholder="0"></div>
+<div><label>Deposit paid on</label><input id="paid" type="date"></div>
+</div>
+<div class="row">
+<div><label>Tenancy ended / keys returned</label><input id="end" type="date"></div>
+<div><label>Condition on handover</label><select id="cond">
+<option>clean and in good order</option><option>normal wear and tear</option><option>with documented damage</option></select></div>
+</div>
+<div class="row">
+<div><label>Your IBAN</label><input id="iban" placeholder="XX00 0000 0000 0000 0000 00"></div>
+<div><label>E-mail</label><input id="email" type="email" placeholder="du@exempel.se"></div>
+</div>
+<label>Phone (optional)</label><input id="phone">
+<p style="margin-top:16px"><button class="primary" onclick="build()">Create the pack</button></p>
+</section>
+
+<section id="out">
+<h2>Your pack</h2>
+<p class="small" id="ref"></p>
+<div class="paper" id="letter"></div>
+<div class="noprint pay">
+<button onclick="window.print()">Download / print (PDF)</button>
+<button onclick="copyCase()">Copy summary</button>
+</div>
+<h2 style="margin-top:26px">Documents to gather</h2>
+<div class="box"><ul id="check"></ul></div>
+<h2 style="margin-top:26px">Timeline</h2>
+<ol class="tl" id="tl"></ol>
+<h2 style="margin-top:26px">Payment</h2>
+<div class="box">
+<p><b>€35.</b> Card or transfer. Final file by e-mail the same day.</p>
+<p class="small">Märk betalningen med ärendenumret ovan. Betala först när du sett brevet och tycker att det stämmer — paketet är ditt att använda oavsett.</p>
+<div class="pay">
+<button class="primary" onclick="orderMail()">Order the final pack</button>
+<button onclick="copyCase()">Copy and pay</button>
+</div>
+</div>
+</section>
+
+<section class="noprint">
+<h2>Questions</h2>
+<div class="box small">
+<p><b>Är detta juridisk rådgivning?</b> Nej. Det är ett dokumentpaket byggt på landets förfarande; belopp och frister ska alltid kontrolleras mot aktuell lag.</p>
+<p><b>Vad kostar det att driva vidare?</b> Domstols-/nämndsavgift tillkommer och betalas direkt till myndigheten. Belopp står i guiden.</p>
+<p><b>Får jag pengarna tillbaka om hyresvärden vägrar?</b> Paketet ger dig underlaget och ordningen; sedan krävs eskalering enligt tidslinjen.</p>
+</div>
+</section>
+<footer>Document pack, not legal advice · byggd 2026-12-01</footer>
+</div>
+<script>
+const C = {"slug": "deposit", "country": "Ireland", "deadline_days": 14, "letter": "{landlord}\n{address}\n\nFORMAL DEMAND FOR RETURN OF DEPOSIT\n\nDear {landlord},\n\nI, {tenant}, former tenant of {address}, formally demand return of the security deposit of {amount} EUR paid on {paid_date}.\n\nThe tenancy ended on {end_date} when the keys were handed back, and the property was returned {condition}. The deposit is security, not rent, and must be returned less only for documented and quantified damage.\n\nYou have {deadline} days from this letter to transfer {amount} EUR to IBAN {iban}.\n\nIf payment is not received, I will apply to the Residential Tenancies Board for dispute resolution and claim the deposit plus the application fee.\n\nYours sincerely,\n{tenant}\n{email}\n{phone}\n\nSent on {today}.\n\nNote: keep proof of postage or send by registered post; the RTB accepts the letter and the reply as evidence of the chronology.", "price": "€35", "ui": {"kicker": "Ireland · deposit pack", "case": "Your case", "tenant": "Your name", "landlord": "Landlord (name / company)", "address": "Property address", "paid": "Deposit paid on", "end": "Tenancy ended / keys returned", "cond": "Condition on handover", "iban": "Your IBAN", "email": "E-mail", "phone": "Phone (optional)", "create": "Create the pack", "out": "Your pack", "download": "Download / print (PDF)", "copy": "Copy summary", "docs": "Documents to gather", "timeline": "Timeline", "pay": "Payment", "order": "Order the final pack", "copypay": "Copy and pay", "faq": "Questions", "faq1": "Is this legal advice? No. It is a document pack; check amounts and deadlines.", "faq2": "What does escalation cost? The RTB application fee is paid to the RTB; it is in the guide.", "faq3": "What if the landlord refuses? The pack gives you the documents and the order; then follow the timeline.", "disclaimer": "Document pack, not legal advice", "ref": "Case number", "today": "today", "day": "day", "after": "after", "amount": "Deposit amount (EUR)"}};
+const CHECK = ["Tenancy agreement and proof of deposit payment", "Key handover date and any inventory/sign-off", "Dated photos of the property at move-out", "All correspondence with the landlord", "Proof of postage or registered letter receipt", "Bank statements showing rent paid"];
+const NEXT = [["0", "Post the demand letter, registered post, keep the receipt."], ["14", "14-day deadline. No payment: finish the evidence file."], ["21", "Apply to the RTB dispute portal. Mediation is free; adjudication has a fee."], ["pós", "If the RTB order is ignored, enforce through the District Court."]];
+let caseRef = "";
+function d(n){const x=new Date();x.setDate(x.getDate()+n);return x.toISOString().slice(0,10)}
+function fmtDate(iso){return iso ? iso.split("-").reverse().join(".") : "—"}
+function build(){
+ const g=id=>document.getElementById(id).value.trim();
+ if(!g("tenant")||!g("landlord")||!g("address")||!g("amount")){alert("Fyll i namn, motpart, adress och belopp.");return}
+ caseRef = (C.slug.toUpperCase())+"-"+Math.random().toString(36).slice(2,6).toUpperCase()+"-"+new Date().getFullYear();
+ const data={tenant:g("tenant"),landlord:g("landlord"),address:g("address"),amount:g("amount"),
+  paid_date:fmtDate(g("paid")),end_date:fmtDate(g("end")),condition:g("cond"),iban:g("iban"),
+  email:g("email"),phone:g("phone"),deadline:C.deadline_days,today:new Date().toISOString().slice(0,10)};
+ let t = C.letter;
+ Object.keys(data).forEach(k=>{t=t.split("{"+k+"}").join(data[k]||"—")});
+ document.getElementById("letter").textContent = t;
+ document.getElementById("ref").textContent = "Case number " + caseRef + " · " + new Date().toLocaleDateString(C.lang);
+ document.getElementById("check").innerHTML = CHECK.map(x=>"<li>"+x+"</li>").join("");
+ document.getElementById("tl").innerHTML = NEXT.map(([when,txt])=>'<li><b>'+(when==="pós"?C.ui.after:when==="0"?C.ui.today:C.ui.day+" "+when)+'</b><span>'+txt+'</span></li>').join("");
+ document.getElementById("out").style.display="block";
+ document.getElementById("out").scrollIntoView({behavior:"smooth"});
+}
+function caseText(){
+ return "Ärende "+caseRef+" ("+C.country+")\nMotpart: "+document.getElementById("landlord").value+
+ "\nBelopp: "+document.getElementById("amount").value+"\nE-post: "+document.getElementById("email").value+
+ "\nNamn: "+document.getElementById("tenant").value;
+}
+function copyCase(){navigator.clipboard.writeText(caseText()).then(()=>alert("Kopierat."))}
+function orderMail(){
+ const body = encodeURIComponent(caseText()+"\n\nJag vill ha det färdiga paketet. Skicka betalningsuppgifter och bekräftelse till den här adressen.");
+ location.href = "mailto:hello@depositback.eu?subject="+encodeURIComponent("Beställning "+caseRef)+"&body="+body;
+}
+</script>
+</html>
