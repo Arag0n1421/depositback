@@ -38,7 +38,7 @@ footer{padding:30px 0 70px;color:var(--mut);font-size:13px}
 <span class="kicker">Ireland · deposit pack</span>
 <h1>Get your deposit back — without a solicitor</h1>
 <p class="sub">Landlord withholding your deposit? The pack writes the formal demand letter, builds the evidence file and walks you through the RTB dispute in the right order. One payment, no subscription.</p>
-<span class="badge">€35 en gång</span><span class="badge">Ingen prenumeration</span><span class="badge">Ingen advokat</span>
+<span class="badge">€35</span><span class="badge">no subscription</span><span class="badge">no solicitor</span>
 <ol class="steps"><li>Formal demand letter with a 14-day deadline (template)</li><li>Evidence file and move-out chronology (checklist)</li><li>No payment: RTB dispute application, mediation is free (step-by-step guide)</li></ol>
 <p class="small">The RTB charges a dispute application fee and mediation is free. Adjudication costs more. Check current fees before applying.</p>
 </header>
@@ -82,6 +82,7 @@ footer{padding:30px 0 70px;color:var(--mut);font-size:13px}
 <h2 style="margin-top:26px">Payment</h2>
 <div class="box">
 <p><b>€35.</b> Card or transfer. Final file by e-mail the same day.</p>
+<p style="margin-top:8px"><b>Swish: 0702 911 786 (card accepted) — quote the case number. Or request IBAN by e-mail.</b></p>
 <p class="small">Märk betalningen med ärendenumret ovan. Betala först när du sett brevet och tycker att det stämmer — paketet är ditt att använda oavsett.</p>
 <div class="pay">
 <button class="primary" onclick="orderMail()">Order the final pack</button>
@@ -93,15 +94,13 @@ footer{padding:30px 0 70px;color:var(--mut);font-size:13px}
 <section class="noprint">
 <h2>Questions</h2>
 <div class="box small">
-<p><b>Är detta juridisk rådgivning?</b> Nej. Det är ett dokumentpaket byggt på landets förfarande; belopp och frister ska alltid kontrolleras mot aktuell lag.</p>
-<p><b>Vad kostar det att driva vidare?</b> Domstols-/nämndsavgift tillkommer och betalas direkt till myndigheten. Belopp står i guiden.</p>
-<p><b>Får jag pengarna tillbaka om hyresvärden vägrar?</b> Paketet ger dig underlaget och ordningen; sedan krävs eskalering enligt tidslinjen.</p>
+<p>Is this legal advice? No. It is a document pack; check amounts and deadlines.</p><p>What does escalation cost? The RTB application fee is paid to the RTB; it is in the guide.</p><p>What if the landlord refuses? The pack gives you the documents and the order; then follow the timeline.</p>
 </div>
 </section>
-<footer>Document pack, not legal advice · byggd 2026-12-01</footer>
+<footer>Document pack, not legal advice · 2026-12-01</footer>
 </div>
 <script>
-const C = {"slug": "deposit", "country": "Ireland", "deadline_days": 14, "letter": "{landlord}\n{address}\n\nFORMAL DEMAND FOR RETURN OF DEPOSIT\n\nDear {landlord},\n\nI, {tenant}, former tenant of {address}, formally demand return of the security deposit of {amount} EUR paid on {paid_date}.\n\nThe tenancy ended on {end_date} when the keys were handed back, and the property was returned {condition}. The deposit is security, not rent, and must be returned less only for documented and quantified damage.\n\nYou have {deadline} days from this letter to transfer {amount} EUR to IBAN {iban}.\n\nIf payment is not received, I will apply to the Residential Tenancies Board for dispute resolution and claim the deposit plus the application fee.\n\nYours sincerely,\n{tenant}\n{email}\n{phone}\n\nSent on {today}.\n\nNote: keep proof of postage or send by registered post; the RTB accepts the letter and the reply as evidence of the chronology.", "price": "€35", "ui": {"kicker": "Ireland · deposit pack", "case": "Your case", "tenant": "Your name", "landlord": "Landlord (name / company)", "address": "Property address", "paid": "Deposit paid on", "end": "Tenancy ended / keys returned", "cond": "Condition on handover", "iban": "Your IBAN", "email": "E-mail", "phone": "Phone (optional)", "create": "Create the pack", "out": "Your pack", "download": "Download / print (PDF)", "copy": "Copy summary", "docs": "Documents to gather", "timeline": "Timeline", "pay": "Payment", "order": "Order the final pack", "copypay": "Copy and pay", "faq": "Questions", "faq1": "Is this legal advice? No. It is a document pack; check amounts and deadlines.", "faq2": "What does escalation cost? The RTB application fee is paid to the RTB; it is in the guide.", "faq3": "What if the landlord refuses? The pack gives you the documents and the order; then follow the timeline.", "disclaimer": "Document pack, not legal advice", "ref": "Case number", "today": "today", "day": "day", "after": "after", "amount": "Deposit amount (EUR)"}};
+const C = {"slug": "deposit", "country": "Ireland", "deadline_days": 14, "letter": "{landlord}\n{address}\n\nFORMAL DEMAND FOR RETURN OF DEPOSIT\n\nDear {landlord},\n\nI, {tenant}, former tenant of {address}, formally demand return of the security deposit of {amount} EUR paid on {paid_date}.\n\nThe tenancy ended on {end_date} when the keys were handed back, and the property was returned {condition}. The deposit is security, not rent, and must be returned less only for documented and quantified damage.\n\nYou have {deadline} days from this letter to transfer {amount} EUR to IBAN {iban}.\n\nIf payment is not received, I will apply to the Residential Tenancies Board for dispute resolution and claim the deposit plus the application fee.\n\nYours sincerely,\n{tenant}\n{email}\n{phone}\n\nSent on {today}.\n\nNote: keep proof of postage or send by registered post; the RTB accepts the letter and the reply as evidence of the chronology.", "price": "€35", "ui": {"kicker": "Ireland · deposit pack", "case": "Your case", "tenant": "Your name", "landlord": "Landlord (name / company)", "address": "Property address", "paid": "Deposit paid on", "end": "Tenancy ended / keys returned", "cond": "Condition on handover", "iban": "Your IBAN", "email": "E-mail", "phone": "Phone (optional)", "create": "Create the pack", "out": "Your pack", "download": "Download / print (PDF)", "copy": "Copy summary", "docs": "Documents to gather", "timeline": "Timeline", "pay": "Payment", "order": "Order the final pack", "copypay": "Copy and pay", "faq": "Questions", "faq1": "Is this legal advice? No. It is a document pack; check amounts and deadlines.", "faq2": "What does escalation cost? The RTB application fee is paid to the RTB; it is in the guide.", "faq3": "What if the landlord refuses? The pack gives you the documents and the order; then follow the timeline.", "disclaimer": "Document pack, not legal advice", "ref": "Case number", "today": "today", "day": "day", "after": "after", "amount": "Deposit amount (EUR)", "nosub": "no subscription", "nosol": "no solicitor"}};
 const CHECK = ["Tenancy agreement and proof of deposit payment", "Key handover date and any inventory/sign-off", "Dated photos of the property at move-out", "All correspondence with the landlord", "Proof of postage or registered letter receipt", "Bank statements showing rent paid"];
 const NEXT = [["0", "Post the demand letter, registered post, keep the receipt."], ["14", "14-day deadline. No payment: finish the evidence file."], ["21", "Apply to the RTB dispute portal. Mediation is free; adjudication has a fee."], ["pós", "If the RTB order is ignored, enforce through the District Court."]];
 let caseRef = "";
@@ -131,7 +130,7 @@ function caseText(){
 function copyCase(){navigator.clipboard.writeText(caseText()).then(()=>alert("Kopierat."))}
 function orderMail(){
  const body = encodeURIComponent(caseText()+"\n\nJag vill ha det färdiga paketet. Skicka betalningsuppgifter och bekräftelse till den här adressen.");
- location.href = "mailto:hello@depositback.eu?subject="+encodeURIComponent("Beställning "+caseRef)+"&body="+body;
+ location.href = "mailto:importante.ahmed@gmail.com?subject="+encodeURIComponent("Beställning "+caseRef)+"&body="+body;
 }
 </script>
 </html>

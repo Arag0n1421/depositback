@@ -38,7 +38,7 @@ footer{padding:30px 0 70px;color:var(--mut);font-size:13px}
 <span class="kicker">Polska · pakiet kaucji</span>
 <h1>Odzyskaj kaucję — bez adwokata</h1>
 <p class="sub">Wynajmujący zatrzymał kaucję? Pakiet pisze wezwanie do zapłaty, liczy terminy i prowadzi krok po kroku do e-sądu (EPU). Jedna opłata, bez abonamentu.</p>
-<span class="badge">149 zł en gång</span><span class="badge">Ingen prenumeration</span><span class="badge">Ingen advokat</span>
+<span class="badge">149 zł</span><span class="badge">bez abonamentu</span><span class="badge">bez adwokata</span>
 <ol class="steps"><li>Wezwanie do zapłaty z terminem 7 dni (wzór PL + EN)</li><li>Dossier dowodów: zdjęcia, protokół, korespondencja (lista kontrolna)</li><li>Brak zapłaty: pozew w EPU — opłata to 1/4 opłaty zwykłej (instrukcja krok po kroku)</li></ol>
 <p class="small">Opłatę sądową wnosisz sam; w EPU wynosi 1/4 opłaty zwykłej. Sprawdź aktualną kwotę przed złożeniem.</p>
 </header>
@@ -82,6 +82,7 @@ footer{padding:30px 0 70px;color:var(--mut);font-size:13px}
 <h2 style="margin-top:26px">Płatność</h2>
 <div class="box">
 <p><b>149 zł.</b> Płatność kartą lub przelewem. Plik otrzymujesz e-mailem tego samego dnia.</p>
+<p style="margin-top:8px"><b>Swish: 0702 911 786 (SEK-kort accepteras) — podaj numer sprawy. Albo poproś o IBAN.</b></p>
 <p class="small">Märk betalningen med ärendenumret ovan. Betala först när du sett brevet och tycker att det stämmer — paketet är ditt att använda oavsett.</p>
 <div class="pay">
 <button class="primary" onclick="orderMail()">Zamów gotowy pakiet</button>
@@ -93,15 +94,13 @@ footer{padding:30px 0 70px;color:var(--mut);font-size:13px}
 <section class="noprint">
 <h2>Częste pytania</h2>
 <div class="box small">
-<p><b>Är detta juridisk rådgivning?</b> Nej. Det är ett dokumentpaket byggt på landets förfarande; belopp och frister ska alltid kontrolleras mot aktuell lag.</p>
-<p><b>Vad kostar det att driva vidare?</b> Domstols-/nämndsavgift tillkommer och betalas direkt till myndigheten. Belopp står i guiden.</p>
-<p><b>Får jag pengarna tillbaka om hyresvärden vägrar?</b> Paketet ger dig underlaget och ordningen; sedan krävs eskalering enligt tidslinjen.</p>
+<p>Czy to porada prawna? Nie. To pakiet dokumentów; kwoty i terminy trzeba potwierdzić.</p><p>Ile kosztuje dalszy krok? Opłatę sądową wnosisz do sądu; kwota jest w instrukcji.</p><p>A jeśli wynajmujący odmówi? Pakiet daje dokumenty i kolejność; dalej według harmonogramu.</p>
 </div>
 </section>
-<footer>Pakiet dokumentów, nie porada prawna · byggd 2026-12-01</footer>
+<footer>Pakiet dokumentów, nie porada prawna · 2026-12-01</footer>
 </div>
 <script>
-const C = {"slug": "kaucja", "country": "Polska", "deadline_days": 7, "letter": "{landlord}\n{address}\n\nWezwanie do zapłaty — zwrot kaucji\n\nNajemca {tenant}, najemca lokalu przy {address}, wzywa do zapłaty kwoty {amount} PLN tytułem zwrotu kaucji wpłaconej dnia {paid_date}.\n\nUmowa najmu zakończyła się dnia {end_date} wraz ze zwrotem kluczy; lokal został przekazany {condition}. Kaucja jest zabezpieczeniem, a nie wynagrodzeniem właściciela, i podlega zwrotowi w całości, pomniejszona wyłącznie o udokumentowane należności.\n\nWyznaczam termin {deadline} dni od otrzymania niniejszego wezwania na przelew na rachunek {iban}.\n\nW razie bezskutecznego upływu terminu skieruję sprawę do e-sądu (EPU); opłata sądowa wynosi 1/4 opłaty zwykłej i obciąży pozwanego w razie wydania nakazu zapłaty.\n\nZ poważaniem,\n{tenant}\n{email}\n{phone}\n\nWysłano {today}.\n\n[EN summary: Formal demand for return of deposit {amount} PLN paid {paid_date}. Tenancy ended {end_date}. Payment term: {deadline} days to IBAN {iban}. Otherwise an EPU (e-court) claim will be filed, with statutory costs charged to the landlord.]", "price": "149 zł", "ui": {"kicker": "Polska · pakiet kaucji", "case": "Twoja sprawa", "tenant": "Twoje imię i nazwisko", "landlord": "Wynajmujący (nazwa / firma)", "address": "Adres lokalu", "paid": "Kaucja wpłacona", "end": "Koniec umowy / zwrot kluczy", "cond": "Stan przy zdaniu", "iban": "Twój IBAN", "email": "E-mail", "phone": "Telefon (opcjonalnie)", "create": "Utwórz pakiet", "out": "Twój pakiet", "download": "Pobierz / wydrukuj (PDF)", "copy": "Kopiuj podsumowanie", "docs": "Dokumenty do zebrania", "timeline": "Harmonogram", "pay": "Płatność", "order": "Zamów gotowy pakiet", "copypay": "Kopiuj i zapłać", "faq": "Częste pytania", "faq1": "Czy to porada prawna? Nie. To pakiet dokumentów; kwoty i terminy trzeba potwierdzić.", "faq2": "Ile kosztuje dalszy krok? Opłatę sądową wnosisz do sądu; kwota jest w instrukcji.", "faq3": "A jeśli wynajmujący odmówi? Pakiet daje dokumenty i kolejność; dalej według harmonogramu.", "disclaimer": "Pakiet dokumentów, nie porada prawna", "ref": "Numer sprawy", "today": "dziś", "day": "dzień", "after": "potem", "amount": "Kwota kaucji (PLN)"}};
+const C = {"slug": "kaucja", "country": "Polska", "deadline_days": 7, "letter": "{landlord}\n{address}\n\nWezwanie do zapłaty — zwrot kaucji\n\nNajemca {tenant}, najemca lokalu przy {address}, wzywa do zapłaty kwoty {amount} PLN tytułem zwrotu kaucji wpłaconej dnia {paid_date}.\n\nUmowa najmu zakończyła się dnia {end_date} wraz ze zwrotem kluczy; lokal został przekazany {condition}. Kaucja jest zabezpieczeniem, a nie wynagrodzeniem właściciela, i podlega zwrotowi w całości, pomniejszona wyłącznie o udokumentowane należności.\n\nWyznaczam termin {deadline} dni od otrzymania niniejszego wezwania na przelew na rachunek {iban}.\n\nW razie bezskutecznego upływu terminu skieruję sprawę do e-sądu (EPU); opłata sądowa wynosi 1/4 opłaty zwykłej i obciąży pozwanego w razie wydania nakazu zapłaty.\n\nZ poważaniem,\n{tenant}\n{email}\n{phone}\n\nWysłano {today}.\n\n[EN summary: Formal demand for return of deposit {amount} PLN paid {paid_date}. Tenancy ended {end_date}. Payment term: {deadline} days to IBAN {iban}. Otherwise an EPU (e-court) claim will be filed, with statutory costs charged to the landlord.]", "price": "149 zł", "ui": {"kicker": "Polska · pakiet kaucji", "case": "Twoja sprawa", "tenant": "Twoje imię i nazwisko", "landlord": "Wynajmujący (nazwa / firma)", "address": "Adres lokalu", "paid": "Kaucja wpłacona", "end": "Koniec umowy / zwrot kluczy", "cond": "Stan przy zdaniu", "iban": "Twój IBAN", "email": "E-mail", "phone": "Telefon (opcjonalnie)", "create": "Utwórz pakiet", "out": "Twój pakiet", "download": "Pobierz / wydrukuj (PDF)", "copy": "Kopiuj podsumowanie", "docs": "Dokumenty do zebrania", "timeline": "Harmonogram", "pay": "Płatność", "order": "Zamów gotowy pakiet", "copypay": "Kopiuj i zapłać", "faq": "Częste pytania", "faq1": "Czy to porada prawna? Nie. To pakiet dokumentów; kwoty i terminy trzeba potwierdzić.", "faq2": "Ile kosztuje dalszy krok? Opłatę sądową wnosisz do sądu; kwota jest w instrukcji.", "faq3": "A jeśli wynajmujący odmówi? Pakiet daje dokumenty i kolejność; dalej według harmonogramu.", "disclaimer": "Pakiet dokumentów, nie porada prawna", "ref": "Numer sprawy", "today": "dziś", "day": "dzień", "after": "potem", "amount": "Kwota kaucji (PLN)", "nosub": "bez abonamentu", "nosol": "bez adwokata"}};
 const CHECK = ["Umowa najmu i dowód wpłaty kaucji", "Protokół zdawczo-odbiorczy lub data zwrotu kluczy", "Zdjęcia lokalu z dnia zdania (z datą)", "Korespondencja z wynajmującym", "Potwierdzenie nadania wezwania (polecony)", "Kopia zwrotnego potwierdzenia odbioru"];
 const NEXT = [["0", "Wyślij wezwanie poleconym i zachowaj potwierdzenie nadania."], ["7", "Termin 7 dni. Brak wpłaty: skompletuj dossier dowodów."], ["14", "Pozew w EPU (e-sąd), opłata 1/4 zwykłej. Dołącz dowody i wezwanie."], ["pós", "Po nakazie: egzekucja przez komornika, jeśli dłużnik nie płaci."]];
 let caseRef = "";
@@ -131,7 +130,7 @@ function caseText(){
 function copyCase(){navigator.clipboard.writeText(caseText()).then(()=>alert("Kopierat."))}
 function orderMail(){
  const body = encodeURIComponent(caseText()+"\n\nJag vill ha det färdiga paketet. Skicka betalningsuppgifter och bekräftelse till den här adressen.");
- location.href = "mailto:hello@depositback.eu?subject="+encodeURIComponent("Beställning "+caseRef)+"&body="+body;
+ location.href = "mailto:importante.ahmed@gmail.com?subject="+encodeURIComponent("Beställning "+caseRef)+"&body="+body;
 }
 </script>
 </html>
